@@ -6,6 +6,7 @@ static ProtocolInfo s_infoList[] = {
     { "RTMP", "RTMP", "rtmp_output", "rtmp_custom" },
     { "SRT_RIST", "SRT/RIST", "ffmpeg_mpegts_muxer", "rtmp_custom" },
     { "WHIP", "WebRTC (WHIP)", "whip_output", "whip_custom" },
+	{ "TEB", "Twitch Enhanced Broadcast", "rtmp_output", "rtmp_custom" },
     { nullptr, nullptr, nullptr, nullptr }
 };
 

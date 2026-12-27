@@ -289,7 +289,21 @@ class PushWidgetImpl : public PushWidget, public IOBSOutputEventHanlder
 
         // Auto-release: obs_service_create keeps its own reference and every
         // early return below would otherwise leak this one.
-        OBSDataAutoRelease conf = obs_data_create_from_json(config_->serviceParam.dump().c_str());
+        
+        OBSDataAutoRelease conf;
+        if (config_->protocol == "TEB") {
+		    config_->serviceParam.dump().c_str();
+            blog(LOG_ERROR, TAG "Swapping out config for TEB goes here!", config_->protocol.c_str());
+		    blog(LOG_ERROR, config_->serviceParam.dump().c_str(), config_->protocol.c_str());
+            
+            // TODO - Generate new config here!
+            
+            conf = obs_data_create_from_json(config_->serviceParam.dump().c_str());
+        } else {
+		    conf = obs_data_create_from_json(config_->serviceParam.dump().c_str());
+        }
+
+        
 
         auto protocolInfo = GetProtocolInfos()->GetInfo(config_->protocol.c_str());
         assert(protocolInfo);
