@@ -1,3 +1,88 @@
+# Sorayuki TEB Bodge
+
+This is my personal fork of Sorayuki 0.7.4.5 it adds a new "protocol" for Twitch Enhanced Broadcast. It's really just RTMP but with some extra bullshit.  
+Instead of supplying the URL to twitch you give a command to run on your local system, with the intent of doing the authentication yourself and returning the result as a short bit of JSON containing the real auth URL and the new stream key.
+
+This allows you to use Twitch Enhanced Broadcast, in a limited form, from inside the Sorayuki plugin, freeing up your main OBS encoder for e.g. Altstream local transcoding
+
+### IT DOES NOT ADD LOCAL TRANSCODING SUPPORT TO SORAYUKI - Single encode only
+
+### IT IS ALSO A FUCKING JANK METHOD - You have been warned
+
+This is only really useful if you stream in >1080p with HEVC (H.265) encoding. Twitch in their infinite wisdom decided that the only way you could get HEVC is if you use Enhanced Broadcast and let them control your encoder settings. 
+
+It is also only useful if you have guaranteed 2K server-side transcoding enabled on your account, or if you literally do not care about also offering a H.264 stream to your Twitch viewers. This should be available to all partners, but they also randomly gave it to some Affiliates, which is why I have it
+
+<img width="1414" height="379" alt="image" src="https://github.com/user-attachments/assets/8ca80737-9abd-4a72-9d99-636090a6661c" />
+
+### How to use
+
+1) Install this DLL and PDB on top of an existing working Sorayuki 0.7.x installation (OBS\obs-plugins\64bit\obs-multi-rtmp.dll on a portable install)
+2) You will need a script or exe that handles TEB setup and authentication for you, an example Powershell script is included with the plugin
+3) Change the protocol from RTMP to Twitch Enhanced Broadcast
+4) Change the URL to the full commandline needed to run your script, including any commandline parameters needed - Your stream key will be appended to this commandline
+   - If using the example script use e.g. `pwsh.exe "C:\Scripts\TEBBodge.ps1" 2560 1440 60` assuming you are streaming at 2560x1440@60fps
+5) Save your changes, start up a session and pray
+6) If using the example script you can also use -ShowAll to see the full input and result JSON and the JSON that is returned to Sorayuki
+
+Your final config should look something like this:
+
+<img width="915" height="980" alt="image" src="https://github.com/user-attachments/assets/a4801278-893e-4a8a-a292-b1319b5fb906" />
+
+Good luck!
+
+## FAQ
+
+### Script runs OK but it fails to connect afterwards / server closed the connection
+If your resolution, framerate, video bitrate, video format, audio bitrate and audio format do not exactly match what Twitch told you to use in its reply then they will just disconnect you without warning. If you're using the example script, run it with -ShowAll and then check OBS logs after it fails, then Help -> Log Files -> Show Current Log. It will show you a JSON response from Twitch that has the desired settings. Configure Sorayuki to match.
+Common errors include different values for keyframes, b-frames and audio bitrate
+
+### What should my auth script return
+It should be JSON that looks something like this:
+```
+{
+  "Key":"v2_********************************",
+  "server":"rtmp://ingest.global-contribute.live-video.net/app/",
+  "use_auth":false
+}
+```
+### I want to stream 1920x1080 HEVC how do I do this?
+You can't. As well as locking HEVC behind Enhanced Broadcast, Twitch also made it so they only give you HEVC if your resolution is greater than 1920x1080. The way they detect this is, however, very dumb and open to manipulation, especially if you're willing to stream in a non-standard aspect ratio. Simply multiply your X and Y values and if the result is > 2,073,600 then Twitch will give you HEVC. Remember to stick to powers of 8 (or ideally 16) when doing this or your encoder may run into issues. Even 1936x1080 is enough to trigger HEVC.  
+
+That said, for most folk, I'd recommend just sticking to 2048x1152 or 2560x1440 which are both 16:9 aspect ratios
+
+### OBS hangs while the script runs
+Yes. I did say this was fucking jank
+
+### Wouldn't it be more efficient to do the auth natively in C++
+Yes. However I haven't touched C++ since the 90s and barely remember how to use it, so I shunted the hard part out to an external script so as not to have to deal with this. Feel free to take this idea and do something natively, I'll probably use yours instead of mine if you do!  
+Start in push-widget.cpp at line 295
+
+### Does the plugin work in Linux
+Frankly, I don't even know if it compiles in Linux!  
+It *should do! I haven't figured out how to make a Linux build yet. Any help and advice here is appreciated!
+
+### Does the example script work in Linux
+Probably. It's written in PowerShell, but yes it should work fine provided you have PowerShell installed, probably call it something like:
+`/bin/pwsh ~/Scripts/TEBBodge.ps1" 2560 1440 60`
+You could also modify this script: https://github.com/Windows81/Universal-OBS-Enhanced-Broadcast - If you do, please send it and I'll all it to the release
+
+### Isn't Sorayuki AI now? Why are you using this with Altstream? / are you using AI? / Slopscan detects AI in this repo
+Sorayuki went full AI copilot refactor in the 0.8.x branch. This project is forked from GreyGooGlitch's fork of **0.7.4.5 which is generally accepted in the community as the last AI-free version** of the plugin, however there is one [problematic commit](https://github.com/graygooglitch/obs-multi-rtmp/commit/8ebabfb0f4357c179be3564419c6fa9239b6f01d)  
+
+This commit has a "co-authored by copilot". However Microsoft added a "feature" around this time that added co-pilot as a co-contributor regardless of whether or not you actually used it. Unfortunately this means that that co-author can neither prove, nor disprove, AI use.  
+
+**I am trusting that the fork generally accepted as AI-free is actually AI-free** as people who are better at spotting AI than me have said as such, and this is the version of Sorayuki that gets recommended in the Altstream discord  
+
+There was also a [skills.md](https://github.com/graygooglitch/obs-multi-rtmp/blob/master/.github/skills/upgrade-deps/SKILL.md) file which I believe was eventually used for the 0.8 refactor. I've deleted this file as I have no use for it. To be frank I don't know exactly what this file did as I don't use AI.
+
+I have not used AI in any of my additions. Normally I stream my development process to prove this, however as this bodge required regular pasting of my real stream key in cleartext it was unsafe to do so. You can still check my other software dev VODs for AI-free software dev  
+
+If you think this is still at risk of having AI, honestly I get it, however you should also stop using Sorayuki 0.7.4.5 as any AI in this repo was inhereted from there! No AI was added by me
+
+## Original readme below:
+
+
 # [Homepage / 主页](https://sorayuki.github.io/obs-multi-rtmp)
 
 ## 为什么首页是日语？ / Why is the homepage in Japanese?
