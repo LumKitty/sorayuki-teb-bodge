@@ -11,6 +11,7 @@
 #include "edit-widget.h"
 #include "output-config.h"
 #include "protocols.h"
+#include <stdio.h>
 
 #include "obs.hpp"
 
@@ -293,12 +294,43 @@ class PushWidgetImpl : public PushWidget, public IOBSOutputEventHanlder
         OBSDataAutoRelease conf;
         if (config_->protocol == "TEB") {
 		    config_->serviceParam.dump().c_str();
+            
+            // Create command line
+            
             blog(LOG_ERROR, TAG "Swapping out config for TEB goes here!", config_->protocol.c_str());
 		    blog(LOG_ERROR, config_->serviceParam.dump().c_str(), config_->protocol.c_str());
             
-            // TODO - Generate new config here!
+            std::string cmd = config_->serviceParam["server"];
+
+            blog(LOG_ERROR, cmd.c_str(), config_->protocol.c_str());
+
+            cmd.append(" ");
+            cmd.append(config_->serviceParam["key"]);
+
+
+            // Run command
+
+            #ifdef _WIN32
+                std::shared_ptr<FILE> pipe(_popen(cmd.c_str(), "r"), _pclose);
+            #else
+	            std::shared_ptr<FILE> pipe(popen(cmd.c_str(), "r"), pclose);
+            #endif
+		    if (!pipe) {
+			    blog(LOG_ERROR, TAG "Failed to run exe", config_->protocol.c_str());
+			    return false;
+		    }
+	        char buffer[128];
+	        std::string result = "";
+	        while (!feof(pipe.get())) {
+		        if (fgets(buffer, 128, pipe.get()) != NULL)
+			        result += buffer;
+	        }
             
-            conf = obs_data_create_from_json(config_->serviceParam.dump().c_str());
+            blog(LOG_ERROR, result.c_str(), config_->protocol.c_str());
+
+            conf = obs_data_create_from_json(result.c_str());
+
+
         } else {
 		    conf = obs_data_create_from_json(config_->serviceParam.dump().c_str());
         }
