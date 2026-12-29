@@ -29,6 +29,8 @@ Your final config should look something like this:
 
 <img width="915" height="980" alt="image" src="https://github.com/user-attachments/assets/a4801278-893e-4a8a-a292-b1319b5fb906" />
 
+Make sure you do a test stream, and that you check all encodes, not just your HEVC encode. The slightest misconfiguration of your HEVC encode can make Twitch do weird things
+
 Good luck!
 
 ## FAQ
@@ -57,6 +59,9 @@ Yes. I did say this was fucking jank
 ### Wouldn't it be more efficient to do the auth natively in C++
 Yes. However I haven't touched C++ since the 90s and barely remember how to use it, so I shunted the hard part out to an external script so as not to have to deal with this. Feel free to take this idea and do something natively, I'll probably use yours instead of mine if you do!  
 Start in push-widget.cpp at line 295
+
+### The Twitch 720p encode is green
+Ensure the H.265 encoding profile is set to "main" and not "main10"
 
 ### Does the plugin work in Linux
 Frankly, I don't even know if it compiles in Linux!  
