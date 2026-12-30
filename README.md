@@ -63,14 +63,24 @@ That said the way Twitch decide whether or not to allow HEVC is very dumb and op
 
 For more information see [this Reddit post](https://www.reddit.com/r/Twitch/comments/1rqv6u3/fun_with_the_2k_beta_and_ultrawide_2k_1080p_is_a/) I wrote a while back about how to manipulate TEB.
 
+### I want to stick to 1920x1080 should I use this mod?
+Probably not. 
+If you're a Twitch partner with guaranteed server-side transcode at <=1080 then you can use vanilla Sorayuki
+If you don't care about server-side transcode on Twitch, then use vanilla Sorayuki
+If you want local transcoding on Twitch and Altstream then use [Lain's script](https://codeberg.org/LainVT/altstream-multistream-script)
+
+### I stream HEVC to Twitch but I want local transcode for both Twitch and Altstream as Twitch have not blessed my account with server-side 2K transcoding, should I use this mod?
+Almost certainly not. This mod does not add multitrack encoding to Sorayuki. You probably shouldn't stream a HEVC-exclusive stream to Twitch as many viewers with misconfigured browsers or without paid plugins in their OS can't view HEVC streams at all! Again [Lain's script](https://codeberg.org/LainVT/altstream-multistream-script) will probably work better for you
+
+### Why did you make this then?
+I exclusively stream in ultrawide HEVC on twitch, which requires enhanced broadcast, but I wanted to support AltStream local transcoding on my stream so that AltStream users with low bandwidth can select a lower bitrate encode. As I have 2k server side transcoding permanently enabled on my Twitch account I don't need to actually do a multitrack encode for Twitch any more, in fact I literally can't! I wanted more fine grained control over my encoding settings and what resolutions I send  
+
 ### Can I change any of the encoding settings, e.g. use a different GPU
-Yes, you can use AMD or Intel instead of NVENC, you might get away with different quality settings too. Beyond that you will need to experiment and see what works. Be sure to check the other encodes and ensure they all work. Twitch might disconnect you, or it might be accepted and then weird shit happens! Test, test, and test again!
+In the vast majority of cases using a different GPU to what your games run on typically tanks performance. Modern GPUs have dedicated video encoding hardware that does not compete with your game for performance.
+That said, Yes you can use AMD or Intel instead of NVENC, you might get away with different quality settings too. Beyond that you will need to experiment and see what works. Be sure to check the other encodes and ensure they all work. Twitch might disconnect you, or it might be accepted and then weird shit happens! Test, test, and test again!  
 
 ### OBS hangs while the script runs
-Yes. I did say this was jank
-
-### Why did you make this
-I exclusively stream in ultrawide HEVC on twitch, which requires enhanced broadcast, but I wanted to support AltStream local transcoding on my stream so that AltStream users with low bandwidth can select a lower bitrate encode. As I have 2k server side transcoding permanently enabled on my Twitch account I don't need to actually do a multitrack encode for Twitch any more, in fact I literally can't!  
+Yes. I did say this was jank. In a future version I may figure out a better way
 
 ### Wouldn't it be more efficient to do the auth natively in C++
 Yes. However I haven't touched C++ since the 90s and barely remember how to use it, so I shunted the hard part out to an external script so as not to have to deal with this. Feel free to take this idea and do something natively, I'll probably use yours instead of mine if you do!  
