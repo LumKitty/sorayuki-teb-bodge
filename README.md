@@ -9,9 +9,9 @@ This allows you to use Twitch Enhanced Broadcast, in a limited form, from inside
 
 ### IT IS ALSO A FUCKING JANK METHOD - You have been warned
 
-This is only really useful if you stream in >1080p with HEVC (H.265) encoding. Twitch in their infinite wisdom decided that the only way you could get HEVC is if you use Enhanced Broadcast and let them control your encoder settings. 
+This is only useful if you stream in >1080p with HEVC (H.265) encoding. Twitch in their infinite wisdom decided that the only way you could get HEVC is if you use Enhanced Broadcast and let them control your encoder settings. 
 
-It is also only useful if you have guaranteed 2K server-side transcoding enabled on your account, or if you literally do not care about also offering a H.264 stream to your Twitch viewers. This should be available to all partners, but they also randomly gave it to some Affiliates, which is why I have it
+It is also only useful if you have guaranteed 2K server-side transcoding enabled on your account, or if you literally do not care about also offering a H.264 stream to your Twitch viewers. This should be available to all partners, but they also randomly gave this to some Affiliates, which is why I have it!
 
 <img width="1414" height="379" alt="image" src="https://github.com/user-attachments/assets/8ca80737-9abd-4a72-9d99-636090a6661c" />
 
@@ -70,20 +70,24 @@ It *should do! I haven't figured out how to make a Linux build yet. Any help and
 ### Does the example script work in Linux
 Probably. It's written in PowerShell, but yes it should work fine provided you have PowerShell installed, probably call it something like:
 `/bin/pwsh ~/Scripts/TEBBodge.ps1" 2560 1440 60`
-You could also modify this script: https://github.com/Windows81/Universal-OBS-Enhanced-Broadcast - If you do, please send it and I'll all it to the release
+You could also modify this script: https://github.com/Windows81/Universal-OBS-Enhanced-Broadcast - If you do, please send it and I'll add it to the release
 
-### Isn't Sorayuki AI now? Why are you using this with Altstream? / are you using AI? / Slopscan detects AI in this repo
+### Isn't Sorayuki AI now? Why are you using this with Altstream? / are you using AI? / My slop detector found AI references this repo.
 Sorayuki went full AI copilot refactor in the 0.8.x branch. This project is forked from GreyGooGlitch's fork of **0.7.4.5 which is generally accepted in the community as the last AI-free version** of the plugin, however there is one [problematic commit](https://github.com/graygooglitch/obs-multi-rtmp/commit/8ebabfb0f4357c179be3564419c6fa9239b6f01d)  
 
 This commit has a "co-authored by copilot". However Microsoft added a "feature" around this time that added co-pilot as a co-contributor regardless of whether or not you actually used it. Unfortunately this means that that co-author can neither prove, nor disprove, AI use.  
 
 **I am trusting that the fork generally accepted as AI-free is actually AI-free** as people who are better at spotting AI than me have said as such, and this is the version of Sorayuki that gets recommended in the Altstream discord  
 
-There was also a [skills.md](https://github.com/graygooglitch/obs-multi-rtmp/blob/master/.github/skills/upgrade-deps/SKILL.md) file which I believe was eventually used for the 0.8 refactor. I've deleted this file as I have no use for it. To be frank I don't know exactly what this file did as I don't use AI.
+There was also a [skills.md](https://github.com/graygooglitch/obs-multi-rtmp/blob/master/.github/skills/upgrade-deps/SKILL.md) file which I believe was eventually used for the 0.8 refactor. I've deleted this file as I have no use for it. To be frank I don't know exactly what this file did!
 
 I have not used AI in any of my additions. Normally I stream my development process to prove this, however as this bodge required regular pasting of my real stream key in cleartext it was unsafe to do so. You can still check my other software dev VODs for AI-free software dev  
 
-If you think this is still at risk of having AI, honestly I get it, however you should also stop using Sorayuki 0.7.4.5 as any AI in this repo was inhereted from there! No AI was added by me
+Honestly the fact that I chose to shell out to a powershell script rather than figure out how to make a webrequest in C++ should be evidence that I didn't slop my additions. They're 100% human-made shitty code!  
+
+Annoyingly SocksTheWolf's AgenticAlert plugin detects this section of the readme as signs of AI use, presumably because it can't tell the difference between a discussion about AI usage in another repo and AI build instructions in this readme, I guess. I get why that happens, but it's annoying. You can check the live [Slopscan results for this repo](https://slopscore.ava.pet/repo/https%3A%2F%2Fgithub%2Ecom%2FLumKitty%2Fsorayuki%2Dteb%2Dbodge/master) if you wish.
+
+If you think this is still at risk of having AI, honestly I get it; however you should also stop using Sorayuki 0.7.4.5 as any AI in this repo was inhereted from there! No AI was added by me
 
 ## Original readme below:
 
