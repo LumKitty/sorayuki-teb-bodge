@@ -1,3 +1,9 @@
+# Migrated to Codeberg - Fuck AI
+
+https://codeberg.org/LumKitty/sorayuki-teb-bodge
+
+The release on github may no-longer be the latest
+
 # Sorayuki TEB Bodge
 
 This is my personal fork of Sorayuki 0.7.4.5 it adds a new "protocol" for Twitch Enhanced Broadcast. It's really just RTMP but with some extra bullshit.  
