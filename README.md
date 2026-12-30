@@ -89,6 +89,8 @@ Probably. It's written in PowerShell, but yes it should work fine provided you h
 You could also modify this script: https://github.com/Windows81/Universal-OBS-Enhanced-Broadcast - If you do, please send it and I'll add it to the release
 
 ### Isn't Sorayuki AI now? Why are you using this with Altstream? / are you using AI? / My slop detector found AI references this repo
+tl;dr - To the best of my knowledge and belief this mod is AI free, as it's forked from a pre-AI release of Sorayuki and I did not use AI to mod it
+
 Sorayuki went full AI copilot/claude slop refactor in the 0.8.x branch. This project is forked from GreyGooGlitch's fork of **0.7.4.5 which is generally accepted in the community as the last AI-free version** of the plugin, however there is one [problematic commit](https://github.com/graygooglitch/obs-multi-rtmp/commit/8ebabfb0f4357c179be3564419c6fa9239b6f01d)  
 
 This commit has a "co-authored by copilot". However Microsoft added a "feature" around this time that added co-pilot as a co-contributor regardless of whether or not you actually used it. Unfortunately this means that that co-author can neither prove, nor disprove, AI use.  
