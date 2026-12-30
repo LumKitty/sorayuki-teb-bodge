@@ -35,12 +35,18 @@ Good luck!
 
 ## FAQ
 
+### Do I need to modify the example auth script to use this?
+No. It works fine, and provided you pass it the correct resolution and frame rate (and, of course, stream key) it should work for all circumstances.  
+That said, PowerShell scripts are slow to start and not very efficient, and I do eventually plan to replace it with something better. Also if you are on Linux you'll probably want something other than PowerShell.
+
 ### Script runs OK but it fails to connect afterwards / server closed the connection
 If your resolution, framerate, video bitrate, video format, audio bitrate and audio format do not exactly match what Twitch told you to use in its reply then they will just disconnect you without warning. If you're using the example script, run it with -ShowAll and then check OBS logs after it fails, then Help -> Log Files -> Show Current Log. It will show you a JSON response from Twitch that has the desired settings. Configure Sorayuki to match.
 Common errors include different values for keyframes, b-frames and audio bitrate
 
-### What should my auth script return
-It should be JSON that looks something like this:
+### How can I test the example auth script and what should it return?
+open up a powershell window and run:
+```C:\Scripts\TEBBodge.ps1 2560 1440 60 your_stream_key```
+It should return JSON that looks something like this:
 ```
 {
   "Key":"v2_********************************",
